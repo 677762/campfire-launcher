@@ -1,0 +1,10 @@
+**/bin/
+**/obj/
+.tools/
+Data/
+Release*/
+*.user
+*.key
+*.log
+.env
+.env.*

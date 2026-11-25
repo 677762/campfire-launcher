@@ -1,0 +1,29 @@
+<Window x:Class="Campfire.CurseForgeAccess"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="CurseForge 访问设置" Width="455" SizeToContent="Height" ResizeMode="NoResize"
+        WindowStartupLocation="CenterOwner" FontFamily="Microsoft YaHei UI" FontSize="14"
+        Background="#EFF2ED" Foreground="#233630">
+    <Border Margin="22" Padding="21" Background="White" CornerRadius="12">
+        <StackPanel>
+            <TextBlock Text="CurseForge 访问设置" FontSize="22" FontWeight="Bold"/>
+            <TextBlock Text="首次使用时，填入获批的 CurseForge API 密钥。密钥加密保存在当前 Windows 用户下。"
+                       TextWrapping="Wrap" Margin="0,9,0,12" Foreground="#51635B"/>
+            <Label Content="API 密钥" Target="{Binding ElementName=SecretBox}" Padding="0,0,0,5"/>
+            <PasswordBox x:Name="SecretBox" Height="37" Padding="9,5" MaxLength="1024"
+                         VerticalContentAlignment="Center" BorderBrush="#A8B9AE"/>
+            <TextBlock x:Name="Message" Foreground="#9B3325" Margin="0,7,0,7" TextWrapping="Wrap"/>
+            <Button Content="查看官方申请说明" Click="OpenHelp" HorizontalAlignment="Left"
+                    Style="{StaticResource CampfireButton}"/>
+            <DockPanel Margin="0,15,0,0">
+                <Button x:Name="RemoveKey" DockPanel.Dock="Left" Content="移除已保存的密钥"
+                        Click="Remove" Style="{StaticResource CampfireButton}"/>
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                    <Button Content="取消" IsCancel="True" Style="{StaticResource CampfireButton}"/>
+                    <Button Content="保存" Click="Confirm" IsDefault="True" Margin="8,0,0,0"
+                            Style="{StaticResource CampfirePrimaryButton}"/>
+                </StackPanel>
+            </DockPanel>
+        </StackPanel>
+    </Border>
+</Window>
